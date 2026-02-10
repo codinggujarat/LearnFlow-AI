@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+google-generativeai
+langchain
+python-dotenv
+python-multipart
+python-jose[cryptography]
+bcrypt
+pytest
+httpx

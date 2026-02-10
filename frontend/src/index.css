@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: #000000;
+  --color-brand-accent: #71717A;
+
+  --font-display: "Cal Sans", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-heavy: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-indigo: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FAFAFA;
+    --bg-tertiary: #F4F4F5;
+    --bg-card: #FFFFFF;
+
+    /* Text */
+    --text-primary: #000000;
+    --text-secondary: #404040;
+    --text-tertiary: #737373;
+
+    /* Borders */
+    --border-primary: #E5E5E5;
+    --border-secondary: #F5F5F5;
+
+    /* Functional */
+    --brand-primary: #000000;
+  }
+
+  [data-theme="dark"] {
+    /* Backgrounds */
+    --bg-primary: #000000;
+    --bg-secondary: #0A0A0A;
+    --bg-tertiary: #171717;
+    --bg-card: #0A0A0A;
+
+    /* Text */
+    --text-primary: #FFFFFF;
+    --text-secondary: #A3A3A3;
+    --text-tertiary: #525252;
+
+    /* Borders */
+    --border-primary: #171717;
+    --border-secondary: #262626;
+
+    /* Brand Overrides for Dark */
+    --brand-primary: #FFFFFF;
+
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    @apply antialiased font-sans;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Cal Sans', 'Inter', sans-serif;
+    @apply tracking-tight font-bold;
+  }
+}
+
+@utility card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  @apply rounded-xl p-6 shadow-soft transition-all duration-300;
+
+  &:hover {
+    @apply shadow-medium;
+    border-color: var(--brand-primary);
+  }
+}
+
+@utility btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--bg-primary);
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-bold transition-all duration-300 active:scale-[0.98] disabled:opacity-50 border border-transparent;
+
+  &:hover {
+    @apply opacity-90 invert-0;
+    filter: brightness(1.1);
+  }
+
+  [data-theme="dark"] & {
+    color: #000000;
+  }
+}
+
+@utility btn-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-bold transition-all duration-300 active:scale-[0.98] disabled:opacity-50;
+
+  &:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--text-primary);
+  }
+}

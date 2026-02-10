@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /analytics
+Disallow: /api/
+
+Sitemap: https://learnflow.ai/sitemap.xml
