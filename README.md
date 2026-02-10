@@ -76,7 +76,7 @@ This project is built to directly address the challenge: *"Build an AI-powered s
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/learnflow-ai.git
+git clone https://github.com/codinggujarat/learnflow-ai.git
 cd learnflow-ai
 ```
 
